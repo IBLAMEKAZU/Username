@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Username Under Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep: #0B1A12;
+      --lime: #B4FF00;
+      --lime-dim: #8fd400;
+      --dark2: #0f2018;
+      --dark3: #152a1e;
+      --text: #e8f5e2;
+      --muted: #5a7a62;
+      --border: rgba(180,255,0,0.15);
+      --danger: #ff4757;
+      --warn: #ffa502;
+      --card: rgba(15,32,24,0.98);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--deep); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+    /* LOGIN */
+    .login-screen {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--deep); z-index: 999;
+    }
+    .login-box {
+      background: var(--dark2);
+      border: 1px solid rgba(180,255,0,0.25);
+      padding: 56px 48px;
+      width: 420px; max-width: 95vw;
+      position: relative;
+    }
+    .login-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lime), transparent);
+    }
+    .login-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+    .login-title span { color: var(--lime); }
+    .login-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 36px; font-weight: 300; }
+    .login-field { margin-bottom: 18px; }
+    .login-field label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .login-field input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text); padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif; font-size: 1rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .login-field input:focus { border-color: var(--lime); }
+    .login-error { color: var(--danger); font-size: 0.8rem; margin-top: -10px; margin-bottom: 12px; display: none; }
+    .btn-login {
+      width: 100%;
+      background: var(--lime); color: var(--deep);
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 14px; border: none; cursor: pointer;
+      transition: all 0.2s; margin-top: 8px;
+    }
+    .btn-login:hover { background: #fff; }
+
+    /* LAYOUT */
+    .admin-layout { display: flex; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px; min-height: 100vh;
+      background: var(--dark2);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0;
+      z-index: 100;
+    }
+    .sidebar-brand {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; letter-spacing: 3px; color: var(--lime);
+    }
+    .brand-logo span { color: var(--text); }
+    .brand-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: 4px;
+    }
+    .sidebar-nav { padding: 20px 0; flex: 1; }
+    .nav-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.52rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--muted); padding: 0 24px 8px; margin-top: 12px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 24px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      border-left: 2px solid transparent;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--text); background: rgba(180,255,0,0.04); }
+    .nav-item.active { color: var(--lime); border-left-color: var(--lime); background: rgba(180,255,0,0.06); }
+    .nav-item .icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sidebar-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-logout {
+      width: 100%; background: transparent;
+      border: 1px solid var(--border); color: var(--muted);
+      font-family: 'Space Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* MAIN */
+    .main { margin-left: 240px; flex: 1; padding: 36px 40px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-header { margin-bottom: 36px; }
+    .page-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem; letter-spacing: 2px;
+    }
+    .page-title span { color: var(--lime); }
+    .page-sub { color: var(--muted); font-size: 0.9rem; font-weight: 300; margin-top: 4px; }
+
+    /* CARDS */
+    .stat-cards {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 36px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 20px;
+      position: relative; overflow: hidden;
+    }
+    .stat-card-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--lime); line-height: 1;
+    }
+    .stat-card-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-top: 6px;
+    }
+    .stat-card-icon {
+      position: absolute; right: 16px; top: 20px;
+      font-size: 1.8rem; opacity: 0.3;
+    }
+
+    /* SECTION BOX */
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .box-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .box-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; letter-spacing: 1.5px;
+    }
+    .box-body { padding: 24px; }
+
+    /* FORM */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-field input, .form-field select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text); padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus { border-color: var(--lime); }
+    .form-field select option { background: var(--dark2); }
+    .form-full { grid-column: 1 / -1; }
+    .form-actions { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-save {
+      background: var(--lime); color: var(--deep);
+      font-family: 'Space Mono', monospace; font-size: 0.68rem;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 12px 28px; border: none; cursor: pointer;
+      transition: all 0.2s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-save:hover { background: #fff; }
+    .btn-secondary-action {
+      background: transparent; color: var(--muted);
+      font-family: 'Space Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 11px 24px; border: 1px solid var(--border); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary-action:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* STATUS BADGE */
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 3px 10px;
+    }
+    .badge-success { background: rgba(180,255,0,0.12); color: var(--lime); border: 1px solid rgba(180,255,0,0.3); }
+    .badge-warn { background: rgba(255,165,2,0.1); color: var(--warn); border: 1px solid rgba(255,165,2,0.3); }
+    .badge-danger { background: rgba(255,71,87,0.1); color: var(--danger); border: 1px solid rgba(255,71,87,0.3); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); padding: 10px 16px; text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 16px; font-size: 0.9rem; border-bottom: 1px solid rgba(180,255,0,0.06); }
+    tr:hover td { background: rgba(180,255,0,0.03); }
+    .td-username { font-family: 'Space Mono', monospace; color: var(--lime); font-size: 0.85rem; }
+    .td-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--lime); }
+    .td-actions { display: flex; gap: 8px; }
+    .btn-tbl {
+      font-family: 'Space Mono', monospace; font-size: 0.58rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 12px; background: transparent;
+      border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-tbl:hover { border-color: var(--lime); color: var(--lime); }
+    .btn-tbl.delete:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* SAVE INDICATOR */
+    .save-indicator {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Space Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 16px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .save-indicator.show { opacity: 1; }
+    .save-indicator.success { color: var(--lime); }
+    .save-indicator.error { color: var(--danger); }
+
+    /* TOGGLE */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-info h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .toggle-info p { font-size: 0.82rem; color: var(--muted); font-weight: 300; }
+    .toggle-switch input[type=checkbox] { display: none; }
+    .toggle-switch label {
+      width: 46px; height: 24px; background: var(--muted);
+      display: block; border-radius: 12px; position: relative;
+      cursor: pointer; transition: background 0.3s;
+    }
+    .toggle-switch label::after {
+      content: ''; width: 16px; height: 16px; background: white;
+      border-radius: 50%; position: absolute; top: 4px; left: 4px;
+      transition: transform 0.3s;
+    }
+    .toggle-switch input:checked + label { background: var(--lime); }
+    .toggle-switch input:checked + label::after { transform: translateX(22px); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--dark3); border: 1px solid var(--border);
+      border-left: 3px solid var(--lime); padding: 16px 24px;
+      z-index: 900; transform: translateX(150%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 320px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast-title { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); margin-bottom: 4px; }
+    .toast.error .toast-title { color: var(--danger); }
+    .toast-msg { font-size: 0.85rem; color: var(--text); font-weight: 300; }
+
+    /* LIVE UPDATE PULSE */
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px;
+      background: var(--lime); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180,255,0,0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(180,255,0,0); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">Saved</div>
+  <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-title">Admin <span>Panel</span></div>
+    <div class="login-sub">Username Under Me · Secure Access</div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()" autofocus />
+    </div>
+    <div class="login-error" id="loginError">Incorrect password. Try again.</div>
+    <button class="btn-login" onclick="doLogin()">Access Panel</button>
+  </div>
+</div>
+
+<!-- ADMIN LAYOUT -->
+<div class="admin-layout" id="adminPanel" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">Username <span>Under Me</span></div>
+      <div class="brand-tag">Admin Panel v2.0</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-label">Overview</div>
+      <div class="nav-item active" onclick="showPage('dashboard', this)">
+        <span class="icon">⬛</span> Dashboard
+      </div>
+
+      <div class="nav-label">Inventory</div>
+      <div class="nav-item" onclick="showPage('usernames', this)">
+        <span class="icon">@</span> Usernames
+      </div>
+      <div class="nav-item" onclick="showPage('orders', this)">
+        <span class="icon">📦</span> Orders
+      </div>
+
+      <div class="nav-label">Settings</div>
+      <div class="nav-item" onclick="showPage('razorpay', this)">
+        <span class="icon">💳</span> Razorpay
+      </div>
+      <div class="nav-item" onclick="showPage('accounts', this)">
+        <span class="icon">🏦</span> Payment Accounts
+      </div>
+      <div class="nav-item" onclick="showPage('autopay', this)">
+        <span class="icon">⚡</span> AutoPay
+      </div>
+      <div class="nav-item" onclick="showPage('general', this)">
+        <span class="icon">⚙️</span> General
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">↩ Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">Dashboard <span class="live-dot"></span></div>
+        <div class="page-sub">Welcome back, Admin. Here's your overview.</div>
+      </div>
+      <div class="stat-cards" id="dashStats">
+        <div class="stat-card">
+          <div class="stat-card-icon">📦</div>
+          <div class="stat-card-num" id="statUsernames">—</div>
+          <div class="stat-card-label">Usernames Listed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-num" id="statOrders">—</div>
+          <div class="stat-card-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">💰</div>
+          <div class="stat-card-num" id="statRevenue">—</div>
+          <div class="stat-card-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">⚡</div>
+          <div class="stat-card-num" id="statAutopay">—</div>
+          <div class="stat-card-label">AutoPay Users</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">Recent Orders</span>
+          <button class="btn-tbl" onclick="showPage('orders', document.querySelector('[onclick*=orders]'))">View All</button>
+        </div>
+        <div class="box-body">
+          <div class="table-wrap">
+            <table id="recentOrdersTable">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Buyer</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERNAMES PAGE -->
+    <div class="page" id="page-usernames">
+      <div class="page-header">
+        <div class="page-title">Manage <span>Usernames</span></div>
+        <div class="page-sub">Add, edit, or remove available usernames for sale.</div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">Add New Username</span>
+        </div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Username (without @)</label>
+              <input type="text" id="newUsername" placeholder="e.g. CryptoKing" />
+            </div>
+            <div class="form-field">
+              <label>Price (₹ INR)</label>
+              <input type="number" id="newPrice" placeholder="1999" />
+            </div>
+            <div class="form-field">
+              <label>Category / Badge</label>
+              <select id="newBadge">
+                <option value="premium">Premium</option>
+                <option value="rare">Rare</option>
+                <option value="hot">Hot 🔥</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Description (optional)</label>
+              <input type="text" id="newDesc" placeholder="Short description" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="addUsername()">Add Username</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">Listed Usernames</span>
+          <span id="usernameCount" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:2px;"></span>
+        </div>
+        <div class="box-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Price</th>
+                  <th>Badge</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usernamesTable">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS PAGE -->
+    <div class="page" id="page-orders">
+      <div class="page-header">
+        <div class="page-title">All <span>Orders</span></div>
+        <div class="page-sub">Track all purchases and buyer details.</div>
+      </div>
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">Order History</span>
+          <button class="btn-tbl" onclick="downloadCSV()">⬇ Export CSV</button>
+        </div>
+        <div class="box-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Buyer</th>
+                  <th>Telegram</th>
+                  <th>Phone</th>
+                  <th>Amount</th>
+                  <th>AutoPay</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="8" style="color:var(--muted);text-align:center;padding:30px;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAZORPAY PAGE -->
+    <div class="page" id="page-razorpay">
+      <div class="page-header">
+        <div class="page-title">Razorpay <span>Config</span></div>
+        <div class="page-sub">Update your Razorpay keys. Changes apply <strong>instantly</strong> to the live site — no restart needed.</div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">API Keys</span>
+          <span class="badge badge-success"><span class="live-dot" style="width:6px;height:6px;margin-right:4px;"></span>LIVE UPDATE</span>
+        </div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Key ID (rzp_live_... or rzp_test_...)</label>
+              <input type="text" id="rzpKeyId" placeholder="rzp_live_xxxxxxxxxx" />
+            </div>
+            <div class="form-field">
+              <label>Key Secret</label>
+              <input type="password" id="rzpKeySecret" placeholder="••••••••••••••••••••" />
+            </div>
+            <div class="form-field form-full">
+              <label>Plan ID (for AutoPay subscriptions)</label>
+              <input type="text" id="rzpPlanId" placeholder="plan_xxxxxxxxxxxxxxxxxx" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveRazorpay()">Save & Apply Instantly</button>
+            <span class="save-indicator" id="rzpSaveIndicator"></span>
+          </div>
+          <div style="margin-top:20px;padding:16px;background:rgba(180,255,0,0.04);border:1px solid var(--border);">
+            <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:8px;">⚡ Instant Update</div>
+            <div style="font-size:0.85rem;color:var(--muted);line-height:1.6;font-weight:300;">When you save here, the new keys are immediately written to the database. The next checkout on your website uses the new keys — no server restart required.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT ACCOUNTS PAGE -->
+    <div class="page" id="page-accounts">
+      <div class="page-header">
+        <div class="page-title">Payment <span>Accounts</span></div>
+        <div class="page-sub">Add your UPI ID or bank account. Customers pay directly to this.</div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">UPI Account</span>
+        </div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Your UPI ID</label>
+              <input type="text" id="upiId" placeholder="yourname@ybl or 9999999999@upi" />
+            </div>
+            <div class="form-field">
+              <label>Display Name on Checkout</label>
+              <input type="text" id="upiName" placeholder="Username Under Me" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveUPI()">Save UPI</button>
+            <span class="save-indicator" id="upiSaveIndicator"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header">
+          <span class="box-title">Bank Account (Optional)</span>
+        </div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Account Holder Name</label>
+              <input type="text" id="bankName" placeholder="Your Name" />
+            </div>
+            <div class="form-field">
+              <label>Account Number</label>
+              <input type="text" id="bankAccount" placeholder="XXXXXXXXXXXX" />
+            </div>
+            <div class="form-field">
+              <label>IFSC Code</label>
+              <input type="text" id="bankIfsc" placeholder="SBIN0XXXXXX" />
+            </div>
+            <div class="form-field">
+              <label>Bank Name</label>
+              <input type="text" id="bankBankName" placeholder="State Bank of India" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveBank()">Save Bank Account</button>
+            <span class="save-indicator" id="bankSaveIndicator"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header"><span class="box-title">Merchant Info</span></div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Merchant / Business Name</label>
+              <input type="text" id="merchantName" placeholder="Username Under Me" />
+            </div>
+            <div class="form-field">
+              <label>Contact Email</label>
+              <input type="email" id="merchantEmail" placeholder="admin@usernameunderme.com" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveMerchant()">Save Merchant Info</button>
+            <span class="save-indicator" id="merchantSaveIndicator"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOPAY PAGE -->
+    <div class="page" id="page-autopay">
+      <div class="page-header">
+        <div class="page-title">AutoPay <span>Settings</span></div>
+        <div class="page-sub">Configure UPI AutoPay mandate behavior. Works like Zomato/Swiggy subscriptions.</div>
+      </div>
+      <div class="box">
+        <div class="box-header"><span class="box-title">AutoPay Options</span></div>
+        <div class="box-body">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h4>Show AutoPay Option</h4>
+              <p>Display AutoPay toggle on checkout page to users</p>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="showAutopay" checked>
+              <label for="showAutopay"></label>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h4>AutoPay Default ON</h4>
+              <p>Pre-select AutoPay for users (they can still uncheck)</p>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="autopayDefault">
+              <label for="autopayDefault"></label>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:24px;">
+            <div class="form-field">
+              <label>Max AutoPay Amount (₹)</label>
+              <input type="number" id="autopayMax" placeholder="9999" value="9999" />
+            </div>
+            <div class="form-field">
+              <label>AutoPay Mandate Description</label>
+              <input type="text" id="autopayDesc" value="Username Under Me — future purchases" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveAutopay()">Save AutoPay Settings</button>
+            <span class="save-indicator" id="autopaySaveIndicator"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header"><span class="box-title">AutoPay Users</span></div>
+        <div class="box-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Telegram</th><th>Phone</th><th>Mandated On</th><th>Status</th></tr>
+              </thead>
+              <tbody id="autopayUsersTable">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">No AutoPay users yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERAL PAGE -->
+    <div class="page" id="page-general">
+      <div class="page-header">
+        <div class="page-title">General <span>Settings</span></div>
+        <div class="page-sub">Site configuration and admin preferences.</div>
+      </div>
+      <div class="box">
+        <div class="box-header"><span class="box-title">Site Settings</span></div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Site Name</label>
+              <input type="text" id="siteName" value="Username Under Me" />
+            </div>
+            <div class="form-field">
+              <label>Telegram Handle (for support)</label>
+              <input type="text" id="tgSupport" placeholder="@yoursupport" />
+            </div>
+            <div class="form-field form-full">
+              <label>Welcome Message (shown on homepage)</label>
+              <input type="text" id="welcomeMsg" placeholder="Rare Telegram usernames. Yours forever." />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="saveGeneral()">Save Settings</button>
+            <span class="save-indicator" id="generalSaveIndicator"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-header"><span class="box-title">Change Admin Password</span></div>
+        <div class="box-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Current Password</label>
+              <input type="password" id="currPass" placeholder="••••••••" />
+            </div>
+            <div class="form-field">
+              <label>New Password</label>
+              <input type="password" id="newPass" placeholder="••••••••" />
+            </div>
+            <div class="form-field">
+              <label>Confirm New Password</label>
+              <input type="password" id="confirmPass" placeholder="••••••••" />
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:20px;">
+            <button class="btn-save" onclick="changePassword()">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /admin-layout -->
+
+<script>
+  // ─── AUTH ───
+  const DEFAULT_PASSWORD = 'admin123'; // Change after first login
+  let adminPassword = localStorage.getItem('adminPass') || DEFAULT_PASSWORD;
+
+  function doLogin() {
+    const pass = document.getElementById('loginPass').value;
+    if (pass === adminPassword) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'flex';
+      loadAllData();
+    } else {
+      const err = document.getElementById('loginError');
+      err.style.display = 'block';
+      setTimeout(() => err.style.display = 'none', 3000);
+    }
+  }
+  function logout() {
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginPass').value = '';
+  }
+
+  // ─── NAVIGATION ───
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // ─── TOAST ───
+  function showToast(title, msg, type='') {
+    const t = document.getElementById('toast');
+    t.className = 'toast' + (type ? ' ' + type : '');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  function showSaveIndicator(id, success, msg) {
+    const el = document.getElementById(id);
+    el.textContent = (success ? '✓ ' : '✗ ') + msg;
+    el.className = 'save-indicator show ' + (success ? 'success' : 'error');
+    setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  // ─── API HELPERS ───
+  async function apiGet(url) {
+    const r = await fetch(url);
+    return r.json();
+  }
+  async function apiPost(url, data) {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return r.json();
+  }
+
+  // ─── LOAD ALL DATA ───
+  async function loadAllData() {
+    try {
+      const data = await apiGet('/admin-data');
+      updateDashboard(data);
+      renderUsernamesTable(data.usernames || []);
+      renderOrdersTable(data.users || []);
+      renderRecentOrders(data.users || []);
+      renderAutopayUsers(data.users || []);
+      // Prefill forms
+      if (data.razorpay) {
+        document.getElementById('rzpKeyId').value = data.razorpay.key_id || '';
+        document.getElementById('rzpPlanId').value = data.razorpay.plan_id || '';
+      }
+      if (data.upi) {
+        document.getElementById('upiId').value = data.upi.id || '';
+        document.getElementById('upiName').value = data.upi.name || '';
+      }
+      if (data.bank) {
+        document.getElementById('bankName').value = data.bank.name || '';
+        document.getElementById('bankAccount').value = data.bank.account || '';
+        document.getElementById('bankIfsc').value = data.bank.ifsc || '';
+        document.getElementById('bankBankName').value = data.bank.bankName || '';
+      }
+      if (data.merchant) {
+        document.getElementById('merchantName').value = data.merchant.name || '';
+        document.getElementById('merchantEmail').value = data.merchant.email || '';
+      }
+      if (data.settings) {
+        document.getElementById('siteName').value = data.settings.siteName || 'Username Under Me';
+        document.getElementById('tgSupport').value = data.settings.tgSupport || '';
+        document.getElementById('welcomeMsg').value = data.settings.welcomeMsg || '';
+      }
+    } catch {
+      showToast('Warning', 'Could not reach server — running in demo mode.', 'error');
+      // Demo data
+      renderUsernamesTable([
+        { username: 'CryptoKing', price: 2999, badge: 'premium', available: true },
+        { username: 'NexusX', price: 1999, badge: 'hot', available: true },
+        { username: 'ApexPro', price: 3499, badge: 'rare', available: false },
+      ]);
+      renderOrdersTable([]);
+      updateDashboard({ usernames: [1,2,3], users: [], autopayUsers: [] });
+    }
+  }
+
+  function updateDashboard(data) {
+    const usernames = data.usernames || [];
+    const orders = data.users || [];
+    const autopay = orders.filter(u => u.autopay).length;
+    const revenue = orders.reduce((s, u) => s + (u.amount || 0), 0);
+    document.getElementById('statUsernames').textContent = usernames.length;
+    document.getElementById('statOrders').textContent = orders.length;
+    document.getElementById('statRevenue').textContent = revenue ? '₹' + revenue.toLocaleString('en-IN') : '₹0';
+    document.getElementById('statAutopay').textContent = autopay;
+  }
+
+  function renderUsernamesTable(list) {
+    document.getElementById('usernameCount').textContent = list.length + ' usernames';
+    const tbody = document.getElementById('usernamesTable');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">No usernames added yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map((u, i) => `
+      <tr>
+        <td class="td-username">@${u.username}</td>
+        <td class="td-price">₹${u.price?.toLocaleString('en-IN') || '—'}</td>
+        <td><span class="badge badge-success">${u.badge || 'premium'}</span></td>
+        <td><span class="badge ${u.available !== false ? 'badge-success' : 'badge-danger'}">${u.available !== false ? 'Available' : 'Sold'}</span></td>
+        <td class="td-actions">
+          <button class="btn-tbl" onclick="toggleAvailable(${i})">Toggle</button>
+          <button class="btn-tbl delete" onclick="deleteUsername(${i})">Delete</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function renderOrdersTable(list) {
+    const tbody = document.getElementById('ordersTableBody');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:30px;">No orders yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(u => `
+      <tr>
+        <td class="td-username">${u.username || '—'}</td>
+        <td>${u.name || '—'}</td>
+        <td>${u.tg || '—'}</td>
+        <td>${u.phone || '—'}</td>
+        <td class="td-price">₹${u.amount?.toLocaleString('en-IN') || '—'}</td>
+        <td><span class="badge ${u.autopay ? 'badge-success' : 'badge-warn'}">${u.autopay ? 'Yes' : 'No'}</span></td>
+        <td style="color:var(--muted);font-size:0.8rem;">${u.timestamp ? new Date(u.timestamp).toLocaleDateString('en-IN') : '—'}</td>
+        <td><span class="badge badge-success">Paid</span></td>
+      </tr>`).join('');
+  }
+
+  function renderRecentOrders(list) {
+    const tbody = document.getElementById('recentOrdersBody');
+    const recent = list.slice(-5).reverse();
+    if (!recent.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">No orders yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = recent.map(u => `
+      <tr>
+        <td class="td-username">${u.username || '—'}</td>
+        <td>${u.name || '—'}</td>
+        <td class="td-price">₹${u.amount?.toLocaleString('en-IN') || '—'}</td>
+        <td><span class="badge badge-success">Paid</span></td>
+        <td style="color:var(--muted);font-size:0.8rem;">${u.timestamp ? new Date(u.timestamp).toLocaleDateString('en-IN') : '—'}</td>
+      </tr>`).join('');
+  }
+
+  function renderAutopayUsers(list) {
+    const autopayUsers = list.filter(u => u.autopay);
+    const tbody = document.getElementById('autopayUsersTable');
+    if (!autopayUsers.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:30px;">No AutoPay users yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = autopayUsers.map(u => `
+      <tr>
+        <td>${u.name || '—'}</td>
+        <td>${u.tg || '—'}</td>
+        <td>${u.phone || '—'}</td>
+        <td style="color:var(--muted);font-size:0.8rem;">${u.timestamp ? new Date(u.timestamp).toLocaleDateString('en-IN') : '—'}</td>
+        <td><span class="badge badge-success">Active</span></td>
+      </tr>`).join('');
+  }
+
+  // ─── USERNAME ACTIONS ───
+  async function addUsername() {
+    const username = document.getElementById('newUsername').value.trim();
+    const price = parseInt(document.getElementById('newPrice').value);
+    const badge = document.getElementById('newBadge').value;
+    const desc = document.getElementById('newDesc').value.trim();
+    if (!username || !price) { showToast('Error', 'Username and price are required.', 'error'); return; }
+    try {
+      await apiPost('/add-username', { username, price, badge, desc, available: true });
+      document.getElementById('newUsername').value = '';
+      document.getElementById('newPrice').value = '';
+      document.getElementById('newDesc').value = '';
+      showToast('✓ Added', '@' + username + ' added to listings.');
+      loadAllData();
+    } catch {
+      showToast('Error', 'Failed to add username.', 'error');
+    }
+  }
+
+  async function deleteUsername(index) {
+    if (!confirm('Delete this username?')) return;
+    try {
+      await apiPost('/delete-username', { index });
+      showToast('Deleted', 'Username removed.');
+      loadAllData();
+    } catch { showToast('Error', 'Delete failed.', 'error'); }
+  }
+
+  async function toggleAvailable(index) {
+    try {
+      await apiPost('/toggle-username', { index });
+      showToast('Updated', 'Availability toggled.');
+      loadAllData();
+    } catch { showToast('Error', 'Update failed.', 'error'); }
+  }
+
+  // ─── SAVE RAZORPAY (INSTANT UPDATE) ───
+  async function saveRazorpay() {
+    const key_id = document.getElementById('rzpKeyId').value.trim();
+    const key_secret = document.getElementById('rzpKeySecret').value.trim();
+    const plan_id = document.getElementById('rzpPlanId').value.trim();
+    if (!key_id) { showToast('Error', 'Key ID is required.', 'error'); return; }
+    try {
+      await apiPost('/update-payment', { key_id, key_secret, plan_id });
+      showSaveIndicator('rzpSaveIndicator', true, 'Saved & Applied');
+      showToast('✓ Razorpay Updated', 'Keys applied instantly to live checkout.');
+    } catch {
+      showSaveIndicator('rzpSaveIndicator', false, 'Failed');
+      showToast('Error', 'Could not update Razorpay keys.', 'error');
+    }
+  }
+
+  // ─── SAVE UPI ───
+  async function saveUPI() {
+    const id = document.getElementById('upiId').value.trim();
+    const name = document.getElementById('upiName').value.trim();
+    try {
+      await apiPost('/update-upi', { id, name });
+      showSaveIndicator('upiSaveIndicator', true, 'Saved');
+      showToast('✓ UPI Saved', 'Payment UPI updated.');
+    } catch {
+      showSaveIndicator('upiSaveIndicator', false, 'Failed');
+    }
+  }
+
+  // ─── SAVE BANK ───
+  async function saveBank() {
+    const data = {
+      name: document.getElementById('bankName').value,
+      account: document.getElementById('bankAccount').value,
+      ifsc: document.getElementById('bankIfsc').value,
+      bankName: document.getElementById('bankBankName').value,
+    };
+    try {
+      await apiPost('/update-bank', data);
+      showSaveIndicator('bankSaveIndicator', true, 'Saved');
+      showToast('✓ Bank Account Saved');
+    } catch { showSaveIndicator('bankSaveIndicator', false, 'Failed'); }
+  }
+
+  // ─── SAVE MERCHANT ───
+  async function saveMerchant() {
+    const data = {
+      name: document.getElementById('merchantName').value,
+      email: document.getElementById('merchantEmail').value,
+    };
+    try {
+      await apiPost('/update-merchant', data);
+      showSaveIndicator('merchantSaveIndicator', true, 'Saved');
+      showToast('✓ Merchant Info Saved');
+    } catch { showSaveIndicator('merchantSaveIndicator', false, 'Failed'); }
+  }
+
+  // ─── SAVE AUTOPAY ───
+  async function saveAutopay() {
+    const data = {
+      showAutopay: document.getElementById('showAutopay').checked,
+      autopayDefault: document.getElementById('autopayDefault').checked,
+      maxAmount: document.getElementById('autopayMax').value,
+      description: document.getElementById('autopayDesc').value,
+    };
+    try {
+      await apiPost('/update-autopay-settings', data);
+      showSaveIndicator('autopaySaveIndicator', true, 'Saved');
+      showToast('✓ AutoPay Settings Saved');
+    } catch { showSaveIndicator('autopaySaveIndicator', false, 'Failed'); }
+  }
+
+  // ─── SAVE GENERAL ───
+  async function saveGeneral() {
+    const data = {
+      siteName: document.getElementById('siteName').value,
+      tgSupport: document.getElementById('tgSupport').value,
+      welcomeMsg: document.getElementById('welcomeMsg').value,
+    };
+    try {
+      await apiPost('/update-settings', data);
+      showSaveIndicator('generalSaveIndicator', true, 'Saved');
+      showToast('✓ Settings Saved');
+    } catch { showSaveIndicator('generalSaveIndicator', false, 'Failed'); }
+  }
+
+  // ─── CHANGE PASSWORD ───
+  function changePassword() {
+    const curr = document.getElementById('currPass').value;
+    const newP = document.getElementById('newPass').value;
+    const conf = document.getElementById('confirmPass').value;
+    if (curr !== adminPassword) { showToast('Error', 'Current password incorrect.', 'error'); return; }
+    if (newP.length < 6) { showToast('Error', 'New password must be 6+ chars.', 'error'); return; }
+    if (newP !== conf) { showToast('Error', 'Passwords do not match.', 'error'); return; }
+    adminPassword = newP;
+    localStorage.setItem('adminPass', newP);
+    document.getElementById('currPass').value = '';
+    document.getElementById('newPass').value = '';
+    document.getElementById('confirmPass').value = '';
+    showToast('✓ Password Changed', 'Login with your new password next time.');
+  }
+
+  // ─── EXPORT CSV ───
+  function downloadCSV() {
+    const rows = document.querySelectorAll('#ordersTableBody tr');
+    let csv = 'Username,Buyer,Telegram,Phone,Amount,AutoPay,Date,Status\n';
+    rows.forEach(r => {
+      const cells = r.querySelectorAll('td');
+      if (cells.length > 1) {
+        csv += Array.from(cells).map(c => '"' + c.textContent.trim() + '"').join(',') + '\n';
+      }
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'orders_' + new Date().toISOString().split('T')[0] + '.csv';
+    a.click();
+  }
+
+  // Auto-refresh every 30 seconds
+  setInterval(loadAllData, 30000);
+</script>
+</body>
+</html>

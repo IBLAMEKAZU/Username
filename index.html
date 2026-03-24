@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Username Under Me — Premium Telegram Usernames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --deep: #0B1A12;
+      --lime: #B4FF00;
+      --lime-dim: #8fd400;
+      --lime-glow: rgba(180,255,0,0.18);
+      --dark2: #0f2018;
+      --dark3: #152a1e;
+      --text: #e8f5e2;
+      --muted: #5a7a62;
+      --card-bg: rgba(15,32,24,0.95);
+      --border: rgba(180,255,0,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--lime);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--lime);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transition: all 0.15s ease;
+      opacity: 0.5;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: 0.3;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 20px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(11,26,18,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-cta {
+      background: var(--lime);
+      color: var(--deep);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: #fff; transform: scale(1.04); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 120px 5% 80px;
+      text-align: center;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(180,255,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180,255,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridFloat 20s linear infinite;
+    }
+    @keyframes gridFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(180,255,0,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--lime);
+      text-transform: uppercase;
+      background: rgba(180,255,0,0.08);
+      border: 1px solid rgba(180,255,0,0.25);
+      padding: 6px 16px;
+      margin-bottom: 30px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin-bottom: 8px;
+      opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+    .hero h1 .accent { color: var(--lime); display: block; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      margin: 24px auto 48px;
+      font-weight: 300;
+      opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--deep);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: none; cursor: pointer;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: white;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      opacity: 0.15;
+    }
+    .btn-primary:hover::after { transform: translateX(100%); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(180,255,0,0.35); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border: 1px solid rgba(180,255,0,0.3);
+      cursor: pointer;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: all 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+      padding: 40px 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(15,32,24,0.6);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* USERNAMES SECTION */
+    .section { padding: 100px 5%; position: relative; }
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 4px;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* USERNAMES GRID */
+    .username-filters {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin: 40px 0 32px;
+    }
+    .filter-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(180,255,0,0.07);
+    }
+
+    .usernames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .username-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .username-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--lime), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    .username-card:hover { border-color: rgba(180,255,0,0.4); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(180,255,0,0.08); }
+    .username-card:hover::before { transform: scaleX(1); }
+
+    .card-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .badge-premium { background: rgba(180,255,0,0.12); color: var(--lime); border: 1px solid rgba(180,255,0,0.3); }
+    .badge-rare { background: rgba(255,165,0,0.1); color: #ffa500; border: 1px solid rgba(255,165,0,0.3); }
+    .badge-hot { background: rgba(255,60,60,0.1); color: #ff6060; border: 1px solid rgba(255,60,60,0.3); }
+
+    .card-username {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .card-username span { color: var(--lime); }
+    .card-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .card-price {
+      display: flex; align-items: baseline; gap: 6px;
+    }
+    .price-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--lime);
+    }
+    .price-cur {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .card-actions {
+      display: flex; gap: 10px; margin-top: 20px;
+    }
+    .btn-buy {
+      flex: 1;
+      background: var(--lime);
+      color: var(--deep);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 12px;
+      border: none; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-buy:hover { background: #fff; transform: scale(1.02); }
+    .btn-autopay {
+      padding: 12px 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-autopay:hover { border-color: var(--lime); color: var(--lime); }
+
+    .card-glow {
+      position: absolute; bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(180,255,0,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px; margin-top: 60px;
+      background: var(--border);
+    }
+    .step {
+      background: var(--deep);
+      padding: 48px 32px;
+      position: relative;
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: rgba(180,255,0,0.08);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .step::after {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 2px; height: 0;
+      background: var(--lime);
+      transition: height 0.4s ease;
+    }
+    .step:hover::after { height: 100%; }
+
+    /* AUTOPAY SECTION */
+    .autopay-banner {
+      background: var(--dark3);
+      border: 1px solid rgba(180,255,0,0.2);
+      padding: 60px 5%;
+      margin: 60px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .autopay-banner::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--lime) 50%, transparent);
+    }
+    .autopay-inner {
+      max-width: 700px;
+      position: relative; z-index: 1;
+    }
+    .autopay-banner .glow-bg {
+      position: absolute; right: -100px; top: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(180,255,0,0.07), transparent 70%);
+    }
+    .autopay-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .autopay-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .autopay-title .lime { color: var(--lime); }
+    .autopay-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+    .autopay-features {
+      display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .autopay-feat {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .autopay-feat .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--lime);
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 40px;
+      display: flex; flex-direction: column;
+      gap: 40px;
+    }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: var(--lime);
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--text); }
+    .footer-tagline { color: var(--muted); font-size: 0.85rem; font-weight: 300; }
+    .footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
+    .footer-col h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 800;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--dark2);
+      border: 1px solid rgba(180,255,0,0.25);
+      padding: 48px;
+      max-width: 480px; width: 90%;
+      position: relative;
+      transform: translateY(30px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      background: none; border: none;
+      color: var(--muted); font-size: 1.2rem;
+      cursor: pointer; transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--lime); }
+    .modal h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .modal h2 span { color: var(--lime); }
+    .modal-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 32px; font-weight: 300; line-height: 1.6; }
+    .modal-price-box {
+      background: rgba(180,255,0,0.06);
+      border: 1px solid rgba(180,255,0,0.2);
+      padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 28px;
+    }
+    .modal-price-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+    .modal-price-val { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--lime); }
+    .modal form { display: flex; flex-direction: column; gap: 16px; }
+    .form-field {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-field label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .form-field input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus { border-color: var(--lime); }
+    .form-field input::placeholder { color: var(--muted); }
+    .autopay-toggle {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(180,255,0,0.04);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-top: 4px;
+    }
+    .toggle-check input[type=checkbox] { display: none; }
+    .toggle-check label {
+      width: 38px; height: 20px;
+      background: var(--muted);
+      display: block;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    .toggle-check label::after {
+      content: '';
+      width: 14px; height: 14px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px; left: 3px;
+      transition: transform 0.3s;
+    }
+    .toggle-check input:checked + label { background: var(--lime); }
+    .toggle-check input:checked + label::after { transform: translateX(18px); }
+    .autopay-toggle-text {}
+    .toggle-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .toggle-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--lime);
+      padding: 16px 24px;
+      z-index: 900;
+      transform: translateX(150%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 320px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast-title { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); margin-bottom: 4px; }
+    .toast-msg { font-size: 0.85rem; color: var(--text); font-weight: 300; }
+
+    /* SCROLLING TICKER */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(15,32,24,0.8);
+      padding: 12px 0;
+    }
+    .ticker {
+      display: flex; gap: 60px;
+      animation: tickerScroll 20s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticker-item .accent { color: var(--lime); margin: 0 8px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* LOADING SKELETON */
+    .skeleton {
+      background: linear-gradient(90deg, var(--dark2) 25%, var(--dark3) 50%, var(--dark2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-bar { gap: 30px; }
+      .autopay-banner { margin: 40px 0; }
+      .footer-top { flex-direction: column; }
+      .modal { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">Success</div>
+  <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Username <span>Under Me</span></a>
+  <ul class="nav-links">
+    <li><a href="#usernames">Browse</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#autopay">AutoPay</a></li>
+  </ul>
+  <a href="#usernames" class="nav-cta">Buy Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:2;text-align:center;">
+    <div class="hero-tag">🔥 Exclusive Telegram Usernames</div>
+    <h1>
+      Own Your <span class="accent">Identity</span>
+    </h1>
+    <p class="hero-sub">Premium, rare, and unforgettable Telegram usernames. One-time payment. Instant transfer. Yours forever.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('usernames').scrollIntoView({behavior:'smooth'})">Browse Usernames</button>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item">@CRYPTO<span class="accent">★</span></span>
+    <span class="ticker-item">@NEXUS<span class="accent">★</span></span>
+    <span class="ticker-item">@MATRIX<span class="accent">★</span></span>
+    <span class="ticker-item">@APEX<span class="accent">★</span></span>
+    <span class="ticker-item">@NOVA<span class="accent">★</span></span>
+    <span class="ticker-item">@PULSE<span class="accent">★</span></span>
+    <span class="ticker-item">@GHOST<span class="accent">★</span></span>
+    <span class="ticker-item">@FORGE<span class="accent">★</span></span>
+    <span class="ticker-item">@CRYPTO<span class="accent">★</span></span>
+    <span class="ticker-item">@NEXUS<span class="accent">★</span></span>
+    <span class="ticker-item">@MATRIX<span class="accent">★</span></span>
+    <span class="ticker-item">@APEX<span class="accent">★</span></span>
+    <span class="ticker-item">@NOVA<span class="accent">★</span></span>
+    <span class="ticker-item">@PULSE<span class="accent">★</span></span>
+    <span class="ticker-item">@GHOST<span class="accent">★</span></span>
+    <span class="ticker-item">@FORGE<span class="accent">★</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" data-count="500">0</div>
+    <div class="stat-label">Usernames Sold</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="200">0</div>
+    <div class="stat-label">Happy Buyers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="99">0</div>
+    <div class="stat-label">% Satisfaction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="24">0</div>
+    <div class="stat-label">Hour Transfer</div>
+  </div>
+</div>
+
+<!-- USERNAMES SECTION -->
+<section class="section" id="usernames">
+  <div class="section-tag">// Available Now</div>
+  <h2 class="section-title">Pick Your <span style="color:var(--lime)">Username</span></h2>
+  <p class="section-desc">All usernames are verified, available, and ready for instant transfer after payment.</p>
+
+  <div class="username-filters">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCards('premium', this)">Premium</button>
+    <button class="filter-btn" onclick="filterCards('rare', this)">Rare</button>
+    <button class="filter-btn" onclick="filterCards('hot', this)">Hot 🔥</button>
+  </div>
+
+  <div class="usernames-grid" id="usernamesGrid">
+    <!-- Cards injected via JS -->
+    <div class="username-card" style="display:flex;align-items:center;justify-content:center;min-height:200px;">
+      <div style="text-align:center;color:var(--muted);">
+        <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;">Loading usernames...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" style="background:var(--dark2);padding-top:80px;padding-bottom:80px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-tag">// Process</div>
+    <h2 class="section-title">How It <span style="color:var(--lime)">Works</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Browse & Pick</div>
+        <div class="step-desc">Browse our curated collection of premium Telegram usernames. Filter by category, length, or price.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Pay Securely</div>
+        <div class="step-desc">One-time payment via Razorpay. UPI, cards, net banking — all accepted. No hidden fees.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Get Transferred</div>
+        <div class="step-desc">After payment confirmation, your username is transferred to your Telegram account within hours.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">It's Yours</div>
+        <div class="step-desc">Fully yours. Change it, sell it, use it. No subscription, no expiry — permanent ownership.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOPAY SECTION -->
+<div class="autopay-banner" id="autopay">
+  <div class="glow-bg"></div>
+  <div class="autopay-inner">
+    <div class="autopay-icon">⚡</div>
+    <h2 class="autopay-title">Auto<span class="lime">Pay</span> — Like Zomato</h2>
+    <p class="autopay-desc">Enable AutoPay for instant future purchases. Works exactly like Zomato or Swiggy — you approve it, set your PIN, and that's it. We never capture your PIN. You stay in control.</p>
+    <div class="autopay-features">
+      <div class="autopay-feat"><span class="dot"></span> Your PIN, Never Captured</div>
+      <div class="autopay-feat"><span class="dot"></span> Cancel Anytime</div>
+      <div class="autopay-feat"><span class="dot"></span> UPI AutoPay Mandate</div>
+      <div class="autopay-feat"><span class="dot"></span> RBI Regulated</div>
+    </div>
+    <button class="btn-primary" onclick="openAutopayInfo()">Learn About AutoPay</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Username <span>Under Me</span></div>
+      <div class="footer-tagline">Premium Telegram usernames.<br>Yours forever.</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#usernames">Browse Usernames</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#autopay">AutoPay Info</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Telegram Support</a></li>
+          <li><a href="#">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Username Under Me. All rights reserved.</span>
+    <span>Powered by Razorpay · UPI Payments</span>
+  </div>
+</footer>
+
+<!-- BUY MODAL -->
+<div class="modal-overlay" id="buyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('buyModal')">✕</button>
+    <h2>Buy <span id="modalUsername">@Username</span></h2>
+    <p class="modal-sub">Complete your purchase. After payment confirmation, we'll transfer the username to your Telegram account within 24 hours.</p>
+    <div class="modal-price-box">
+      <div class="modal-price-label">Total Amount</div>
+      <div class="modal-price-val" id="modalPrice">₹999</div>
+    </div>
+    <form onsubmit="processBuy(event)">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" id="buyName" placeholder="Full name" required />
+      </div>
+      <div class="form-field">
+        <label>Telegram Username / ID</label>
+        <input type="text" id="buyTg" placeholder="@yourusername" required />
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" id="buyPhone" placeholder="+91 9999999999" required />
+      </div>
+
+      <div class="autopay-toggle">
+        <div class="toggle-check">
+          <input type="checkbox" id="autopayToggle">
+          <label for="autopayToggle"></label>
+        </div>
+        <div class="autopay-toggle-text">
+          <div class="toggle-title">Enable AutoPay (Optional)</div>
+          <div class="toggle-desc">Set up UPI AutoPay for future instant purchases. You'll approve via your UPI app — we never capture your PIN.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-buy" style="margin-top:8px;padding:16px;font-size:0.8rem;">
+        Pay Now with Razorpay
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- AUTOPAY INFO MODAL -->
+<div class="modal-overlay" id="autopayModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('autopayModal')">✕</button>
+    <h2>AutoPay <span style="color:var(--lime)">Info</span></h2>
+    <p class="modal-sub" style="margin-bottom:20px;">How our AutoPay system works, and why it's completely safe.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px;background:rgba(180,255,0,0.04);border:1px solid var(--border);">
+        <span style="color:var(--lime);font-size:1.2rem;margin-top:2px;">🔐</span>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:4px;">Your PIN is Safe</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">We send a UPI mandate request. You approve it in your UPI app (GPay, PhonePe, Paytm etc.) with your own PIN. We never see or store it.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px;background:rgba(180,255,0,0.04);border:1px solid var(--border);">
+        <span style="color:var(--lime);font-size:1.2rem;margin-top:2px;">⚡</span>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:4px;">Just Like Zomato</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Same technology used by Zomato, Swiggy, Netflix India. RBI-regulated UPI AutoPay mandate system.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px;background:rgba(180,255,0,0.04);border:1px solid var(--border);">
+        <span style="color:var(--lime);font-size:1.2rem;margin-top:2px;">🚫</span>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);margin-bottom:4px;">Cancel Anytime</div>
+          <div style="font-size:0.85rem;color:var(--muted);line-height:1.5;">Cancel the mandate anytime from your bank app or UPI app. Zero lock-in, zero risk.</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-buy" style="margin-top:24px;padding:14px;" onclick="closeModal('autopayModal')">Got It</button>
+  </div>
+</div>
+
+<script>
+  // ─── CURSOR ───
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+    ring.style.left = e.clientX - 18 + 'px';
+    ring.style.top = e.clientY - 18 + 'px';
+  });
+  document.querySelectorAll('button, a, input').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(2.5)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+  });
+
+  // ─── TOAST ───
+  function showToast(title, msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ─── MODAL ───
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+  function openAutopayInfo() {
+    document.getElementById('autopayModal').classList.add('active');
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m) m.classList.remove('active');
+    });
+  });
+
+  // ─── COUNTER ANIMATION ───
+  function animateCount(el, target) {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target + (target === 99 ? '%' : '+'); clearInterval(timer); }
+      else el.textContent = Math.floor(current) + (target === 99 ? '%' : '+');
+    }, 16);
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('[data-count]').forEach(el => {
+          animateCount(el, parseInt(el.dataset.count));
+        });
+        observer.disconnect();
+      }
+    });
+  });
+  observer.observe(document.querySelector('.stats-bar'));
+
+  // ─── FILTER ───
+  function filterCards(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.username-card').forEach(card => {
+      if (type === 'all') { card.style.display = ''; return; }
+      const badge = card.querySelector('.card-badge');
+      if (!badge) { card.style.display = 'none'; return; }
+      card.style.display = badge.classList.contains('badge-' + type) ? '' : 'none';
+    });
+  }
+
+  // ─── LOAD USERNAMES ───
+  let currentUsername = '';
+  let currentPrice = 0;
+
+  async function loadUsernames() {
+    try {
+      const res = await fetch('/admin-data');
+      const data = await res.json();
+      const usernames = data.usernames || [];
+      renderUsernames(usernames);
+    } catch {
+      // Demo mode - show sample cards
+      renderUsernames([
+        { username: 'CryptoKing', price: 2999, badge: 'premium', category: 'premium', available: true },
+        { username: 'NexusX', price: 1999, badge: 'hot', category: 'hot', available: true },
+        { username: 'ApexPro', price: 3499, badge: 'rare', category: 'rare', available: true },
+        { username: 'GhostMode', price: 1499, badge: 'premium', category: 'premium', available: true },
+        { username: 'PulseNet', price: 999, badge: 'hot', category: 'hot', available: true },
+        { username: 'ForgeZ', price: 4999, badge: 'rare', category: 'rare', available: true },
+      ]);
+    }
+  }
+
+  function renderUsernames(list) {
+    const grid = document.getElementById('usernamesGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div style="padding:60px;text-align:center;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;grid-column:1/-1;">No usernames available right now. Check back soon.</div>`;
+      return;
+    }
+    grid.innerHTML = list.filter(u => u.available !== false).map((u, i) => {
+      const badgeClass = `badge-${u.badge || 'premium'}`;
+      const badgeLabel = (u.badge || 'premium').toUpperCase();
+      return `
+      <div class="username-card" data-cat="${u.category || 'premium'}" style="animation-delay:${i * 0.07}s">
+        <span class="card-badge ${badgeClass}">${badgeLabel}</span>
+        <div class="card-username"><span>@</span>${u.username}</div>
+        <div class="card-meta">${u.chars || u.username.length} chars · ${u.category || 'premium'} · available</div>
+        <div class="card-price">
+          <span class="price-num">₹${(u.price).toLocaleString('en-IN')}</span>
+          <span class="price-cur">one-time</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-buy" onclick="openBuy('@${u.username}', ${u.price})">Buy Now</button>
+          <button class="btn-autopay" onclick="openBuyAutopay('@${u.username}', ${u.price})">⚡ AutoPay</button>
+        </div>
+        <div class="card-glow"></div>
+      </div>`;
+    }).join('');
+  }
+
+  function openBuy(username, price) {
+    currentUsername = username;
+    currentPrice = price;
+    document.getElementById('modalUsername').textContent = username;
+    document.getElementById('modalPrice').textContent = '₹' + price.toLocaleString('en-IN');
+    document.getElementById('autopayToggle').checked = false;
+    document.getElementById('buyModal').classList.add('active');
+  }
+  function openBuyAutopay(username, price) {
+    openBuy(username, price);
+    document.getElementById('autopayToggle').checked = true;
+  }
+
+  // ─── PROCESS PAYMENT ───
+  async function processBuy(e) {
+    e.preventDefault();
+    const name = document.getElementById('buyName').value;
+    const tg = document.getElementById('buyTg').value;
+    const phone = document.getElementById('buyPhone').value;
+    const autopay = document.getElementById('autopayToggle').checked;
+
+    try {
+      const res = await fetch('/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: currentPrice, username: currentUsername, name, tg, phone, autopay })
+      });
+      const order = await res.json();
+
+      // Get razorpay key from server
+      const cfgRes = await fetch('/public-config');
+      const cfg = await cfgRes.json();
+
+      const options = {
+        key: cfg.key_id,
+        amount: order.amount,
+        currency: 'INR',
+        name: 'Username Under Me',
+        description: `Purchase ${currentUsername}`,
+        order_id: order.id,
+        prefill: { name, contact: phone },
+        theme: { color: '#B4FF00' },
+        handler: async function(response) {
+          await fetch('/save-user', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: currentUsername, name, tg, phone,
+              payment_id: response.razorpay_payment_id,
+              order_id: response.razorpay_order_id,
+              timestamp: new Date().toISOString(),
+              autopay
+            })
+          });
+
+          if (autopay) {
+            // Initiate autopay mandate via Razorpay subscription
+            try {
+              const subRes = await fetch('/create-autopay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone })
+              });
+              const sub = await subRes.json();
+              if (sub.id) {
+                const subOpts = {
+                  key: cfg.key_id,
+                  subscription_id: sub.id,
+                  name: 'Username Under Me AutoPay',
+                  description: 'One-click future purchases',
+                  theme: { color: '#B4FF00' },
+                  handler: () => {
+                    closeModal('buyModal');
+                    showToast('⚡ AutoPay Enabled', 'Future purchases will be instant!');
+                    window.location = '/success.html?username=' + encodeURIComponent(currentUsername) + '&autopay=1';
+                  }
+                };
+                const rzpSub = new Razorpay(subOpts);
+                rzpSub.open();
+              }
+            } catch {}
+          } else {
+            closeModal('buyModal');
+            showToast('✓ Payment Successful', 'Username ' + currentUsername + ' is yours!');
+            window.location = '/success.html?username=' + encodeURIComponent(currentUsername);
+          }
+        }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      showToast('⚠ Error', 'Could not connect to payment server. Please try again.');
+    }
+  }
+
+  loadUsernames();
+</script>
+</body>
+</html>

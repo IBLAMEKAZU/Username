@@ -1,0 +1,35 @@
+{
+  "razorpay": {
+    "key_id": "",
+    "key_secret": "",
+    "plan_id": ""
+  },
+  "upi": {
+    "id": "",
+    "name": "Username Under Me"
+  },
+  "bank": {
+    "name": "",
+    "account": "",
+    "ifsc": "",
+    "bankName": ""
+  },
+  "merchant": {
+    "name": "Username Under Me",
+    "email": ""
+  },
+  "settings": {
+    "siteName": "Username Under Me",
+    "tgSupport": "",
+    "welcomeMsg": "Premium Telegram usernames. Yours forever."
+  },
+  "autopaySettings": {
+    "showAutopay": true,
+    "autopayDefault": false,
+    "maxAmount": 9999,
+    "description": "Username Under Me — future purchases"
+  },
+  "usernames": [],
+  "users": [],
+  "webhookLog": []
+}
